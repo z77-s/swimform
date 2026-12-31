@@ -814,8 +814,8 @@ body:has(#coachDialog[open]){overflow:hidden}
 }
 .c-advice p.c-observation{font-size:14px;color:#a8bed1;line-height:1.75;margin:0 0 12px}
 .c-advice .c-observation+p{padding-left:13px;border-left:2px solid #c6ff4a91;color:#eff8ff}
-@media(min-width:901px){.c-report .c-film{position:sticky;top:calc(var(--nav-h) + 20px)}}
-@media(min-width:901px) and (max-height:676px){.c-report .c-film{position:static}}
+@media(min-width:901px){.c-report>.c-film{position:sticky;top:calc(var(--nav-h) + 20px)}}
+@media(min-width:901px) and (max-height:676px){.c-report>.c-film{position:static}}
 @media(max-width:1050px){
  .c-heroBody,#cTransfer{padding:36px}
  .c-strokes span{padding:0 14px}
@@ -6173,7 +6173,7 @@ function schedule(callback,delay=1400){
 async function openRoute(epoch){
 {
   const page=route.startsWith('plan')?'我的训练':'视频分析';
-  const target="https://swimform-studio.whitesouffle1024.chatgpt.site/"+'#/'+(route.startsWith('plan')?'plan':'analyze');
+  const target="https://swimform-studio.netlify.app/"+'#/'+(route.startsWith('plan')?'plan':'analyze');
   render(header(page)+'<div class="c-reconnect"><div class="c-orbit">'+ico('wave')+'</div><h2>'+(page==='我的训练'?'到云端查看训练进度':'到云端分析游泳视频')+'</h2><p>这个版本可以离线查看四种泳姿和分解动作。上传视频、生成报告和制定训练计划需要连接云端。</p><div class="c-actions"><a class="c-button primary" style="text-decoration:none" rel="noopener noreferrer" target="_blank" href="'+target+'">打开云端'+page+' ↗</a>'+button('继续练习','go:drills',null,'soft')+'</div></div>');
   return;
 }
